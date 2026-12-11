@@ -1,26 +1,101 @@
-# homebrew-yaya-dict
+# Yaya-dict
 
-Tap Homebrew officiel de **Yaya-dict** (anciennement Murmure) — dictée vocale 100 % locale pour macOS
-(Whisper + correction LLM, aucune donnée envoyée dans le cloud).
+**Dictée vocale pour Mac, qui tourne entièrement sur votre machine.** Un raccourci, vous parlez, le texte
+s'écrit là où se trouve votre curseur, dans n'importe quelle application. Votre voix n'est envoyée nulle
+part. Gratuit.
 
-## Installation
+![Les Réglages de Yaya-dict](captures/reglages.png)
+
+## Ce qu'il vous faut
+
+- Un Mac à puce Apple (M1 ou plus récent), sous macOS 11 (Big Sur) ou plus récent.
+- [Homebrew](https://brew.sh), l'installateur d'applications gratuit : sa page d'accueil donne la ligne à
+  copier dans le Terminal.
+- Quelques Go de place pour le modèle de transcription (environ 1,6 Go pour celui qui est recommandé).
+- macOS 26 ou plus récent, seulement pour la dictée en direct (voir plus bas).
+
+## Installer
+
+Dans le Terminal :
 
 ```sh
-brew tap LaButteRonde/yaya-dict
+brew tap labutteronde/yaya-dict
 brew install --cask yaya-dict
 ```
 
-## Notes
+Au premier lancement, un assistant vous guide : choix du modèle, accès au micro, autorisation de coller,
+puis une dictée d'essai. Le modèle se télécharge une seule fois, depuis l'application ; ensuite tout
+fonctionne sans connexion. Yaya-dict vit dans la barre de menus, en haut de l'écran.
 
-- Apple Silicon uniquement (`arm64`).
-- L'app n'est pas signée/notariée : le cask retire l'attribut de quarantaine à
-  l'installation.
-- Les modèles (Whisper, LLM) se téléchargent depuis l'app (Réglages → Modèles)
-  et sont stockés dans `~/Library/Application Support/fr.yayadev.yaya-dict/models`
-  (plusieurs Go). `brew uninstall --zap yaya-dict` supprime tout.
+## Dicter
+
+1. Placez votre curseur là où le texte doit apparaître.
+2. Appuyez sur **⌥ Espace** (Option + Espace) et parlez. Une bulle montre que Yaya-dict vous écoute.
+3. Appuyez de nouveau sur **⌥ Espace** : le texte est transcrit, puis collé.
+
+**Échap** annule tant que rien n'est collé. Le raccourci se change dans Réglages › Dictée. Chaque dictée
+reste aussi dans le presse-papiers et dans Réglages › Historique.
+
+**Vos mots justes.** Ajoutez vos noms de produits, sigles et anglicismes dans Réglages › Glossaire : ils
+sont donnés au modèle avant chaque dictée. Pour aller plus loin, Réglages › Modèles propose une
+correction par un second modèle, toujours sur votre Mac (2 à 5 secondes de plus par dictée, environ 4,4 Go
+à télécharger).
+
+**La dictée en direct** (macOS 26 ou plus récent) : activez « Écrire pendant que je parle » dans
+Réglages › Modèles pour voir le texte s'écrire pendant que vous parlez. C'est la reconnaissance vocale de
+macOS qui écoute, sur votre Mac ; le texte se colle à la fin.
+
+## Les autorisations demandées, et pourquoi
+
+| Autorisation | Pourquoi |
+|---|---|
+| Micro | Entendre votre voix pour la transcrire. Le son ne quitte pas votre Mac. |
+| Accessibilité | Coller le texte dans l'application où se trouve votre curseur (en tapant ⌘V à votre place). |
+| Automatisation de « System Events » | Même raison : c'est par lui que le collage passe. |
+| Reconnaissance vocale | Seulement si vous activez la dictée en direct. La reconnaissance se fait sur votre Mac. |
+
+Sans l'autorisation de coller, le texte reste dans le presse-papiers : ⌘V le colle où vous voulez.
+
+## Vie privée
+
+Tout se passe sur votre Mac : l'audio, les transcriptions, l'historique et le glossaire n'en sortent
+jamais. Ni compte, ni publicité, ni mesure d'audience. Yaya-dict ne se connecte à internet que pour
+télécharger un modèle, quand vous le demandez, et pour vérifier s'il existe une nouvelle version.
+
+## Mettre à jour
+
+Yaya-dict vous prévient quand une nouvelle version sort. Pour l'installer :
+
+```sh
+brew update && brew upgrade --cask yaya-dict
+```
+
+## Désinstaller
+
+```sh
+brew uninstall --cask yaya-dict          # retire l'application
+brew uninstall --zap --cask yaya-dict    # retire aussi les modèles et les réglages (plusieurs Go)
+```
+
+## Un souci, une idée
+
+Ouvrez un ticket sur [la page des tickets de ce dépôt](https://github.com/LaButteRonde/homebrew-yaya-dict/issues).
+
+## Bon à savoir
+
+- L'application est signée par son développeur mais pas notariée par Apple : le cask retire l'attribut
+  de quarantaine à l'installation, pour que macOS la laisse s'ouvrir.
+- Elle est distribuée par ce dépôt Homebrew ; son code source n'est pas public.
+
+## Contrat et licences
+
+- [Contrat d'utilisation](CONTRAT-UTILISATION.md) : utilisation gratuite, personnelle ou professionnelle.
+- [Composants libres](THIRD-PARTY.md) : la liste des composants open source embarqués et le texte de leurs
+  licences. On les retrouve dans l'application, Réglages › À propos.
 
 ## Mise à jour du cask (mainteneurs)
 
-1. Builder et zipper l'app : `Yaya-dict-darwin-arm64-<version>.zip`
-2. Créer la release `v<version>` sur CE dépôt avec le zip en asset
-3. Mettre à jour `version` et `sha256` dans `Casks/yaya-dict.rb`
+La procédure complète vit dans le dépôt source (`docs/build-release.md`). En bref : construire et
+contrôler la version publique, créer la release `v<version>` sur CE dépôt avec le zip en pièce jointe,
+mettre à jour `version` et `sha256` dans `Casks/yaya-dict.rb`, recopier `THIRD-PARTY.md` et le contrat,
+puis recontrôler le zip retéléchargé (`npm run verifier:release <version>`).

@@ -1,13 +1,14 @@
 cask "yaya-dict" do
-  version "0.30.1"
-  sha256 "ea68975973a962bdd9b87e4ff6a14034c6bda727c1cf77f98b2f4f41ff347dba"
+  version "0.31.0"
+  sha256 "335fb1b96fc542628f6aee77ff432a6e46a4ad809fe93151e8653a3c1c3e4879"
 
   url "https://github.com/LaButteRonde/homebrew-yaya-dict/releases/download/v#{version}/Yaya-dict-darwin-arm64-#{version}.zip"
   name "Yaya-dict"
-  desc "Dictée vocale 100 % locale pour macOS — Whisper + correction LLM, sans cloud"
+  desc "Dictée vocale 100 % locale pour macOS, gratuite"
   homepage "https://github.com/LaButteRonde/homebrew-yaya-dict"
 
   depends_on arch: :arm64
+  depends_on macos: ">= :big_sur"
 
   app "Yaya-dict.app"
 

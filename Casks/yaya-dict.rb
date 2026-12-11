@@ -8,7 +8,7 @@ cask "yaya-dict" do
   homepage "https://github.com/LaButteRonde/homebrew-yaya-dict"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "Yaya-dict.app"
 

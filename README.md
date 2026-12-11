@@ -8,11 +8,19 @@ part. Gratuit.
 
 ## Ce qu'il vous faut
 
-- Un Mac à puce Apple (M1 ou plus récent), sous macOS 11 (Big Sur) ou plus récent.
+- Un Mac à puce Apple (M1 ou plus récent), sous macOS 11 (Big Sur) ou plus récent. Pour le vérifier :
+  menu Pomme › À propos de ce Mac, lignes « Puce » et « macOS ».
 - [Homebrew](https://brew.sh), l'installateur d'applications gratuit : sa page d'accueil donne la ligne à
-  copier dans le Terminal.
-- Quelques Go de place pour le modèle de transcription (environ 1,6 Go pour celui qui est recommandé).
-- macOS 26 ou plus récent, seulement pour la dictée en direct (voir plus bas).
+  copier dans le Terminal (l'app Terminal est dans Applications › Utilitaires).
+- Environ 1,6 Go de place pour le modèle de transcription recommandé, téléchargé une fois au premier
+  lancement. La correction par un second modèle (environ 4,4 Go de plus) est facultative.
+- La dictée en direct, facultative elle aussi, demande macOS 26 ou plus récent ; tout le reste marche dès
+  macOS 11.
+
+**Avant d'installer, à savoir** : Yaya-dict n'est pas passée par le contrôle qu'Apple propose aux
+éditeurs. Sans rien faire, macOS refuserait de l'ouvrir ; l'installation par Homebrew lève ce blocage pour
+cette seule application. Elle est distribuée uniquement
+par ce dépôt ; son code source n'est pas public.
 
 ## Installer
 
@@ -32,6 +40,8 @@ fonctionne sans connexion. Yaya-dict vit dans la barre de menus, en haut de l'é
 1. Placez votre curseur là où le texte doit apparaître.
 2. Appuyez sur **⌥ Espace** (Option + Espace) et parlez. Une bulle montre que Yaya-dict vous écoute.
 3. Appuyez de nouveau sur **⌥ Espace** : le texte est transcrit, puis collé.
+
+![La bulle de Yaya-dict pendant l'écoute](captures/bulle.png)
 
 **Échap** annule tant que rien n'est collé. Le raccourci se change dans Réglages › Dictée. Chaque dictée
 reste aussi dans le presse-papiers et dans Réglages › Historique.
@@ -54,7 +64,10 @@ macOS qui écoute, sur votre Mac ; le texte se colle à la fin.
 | Automatisation de « System Events » | Même raison : c'est par lui que le collage passe. |
 | Reconnaissance vocale | Seulement si vous activez la dictée en direct. La reconnaissance se fait sur votre Mac. |
 
-Sans l'autorisation de coller, le texte reste dans le presse-papiers : ⌘V le colle où vous voulez.
+Toutes se règlent dans Réglages Système › Confidentialité et sécurité (rubriques Micro, Accessibilité,
+Automatisation, Reconnaissance vocale). L'assistant du premier lancement vous y emmène ; pour y revenir :
+Yaya-dict › Réglages › Général › Relancer l'assistant de configuration. Sans l'autorisation de coller, le
+texte reste dans le presse-papiers : ⌘V le colle où vous voulez.
 
 ## Vie privée
 
@@ -79,23 +92,12 @@ brew uninstall --zap --cask yaya-dict    # retire aussi les modèles et les rég
 
 ## Un souci, une idée
 
-Ouvrez un ticket sur [la page des tickets de ce dépôt](https://github.com/LaButteRonde/homebrew-yaya-dict/issues).
-
-## Bon à savoir
-
-- L'application est signée par son développeur mais pas notariée par Apple : le cask retire l'attribut
-  de quarantaine à l'installation, pour que macOS la laisse s'ouvrir.
-- Elle est distribuée par ce dépôt Homebrew ; son code source n'est pas public.
+Ouvrez un ticket sur [la page des tickets de ce dépôt](https://github.com/LaButteRonde/homebrew-yaya-dict/issues)
+(un compte GitHub gratuit suffit). Les réponses se font au mieux, sans délai garanti. Le bouton « Signaler
+un souci » de Réglages › À propos y mène aussi.
 
 ## Contrat et licences
 
 - [Contrat d'utilisation](CONTRAT-UTILISATION.md) : utilisation gratuite, personnelle ou professionnelle.
 - [Composants libres](THIRD-PARTY.md) : la liste des composants open source embarqués et le texte de leurs
   licences. On les retrouve dans l'application, Réglages › À propos.
-
-## Mise à jour du cask (mainteneurs)
-
-La procédure complète vit dans le dépôt source (`docs/build-release.md`). En bref : construire et
-contrôler la version publique, créer la release `v<version>` sur CE dépôt avec le zip en pièce jointe,
-mettre à jour `version` et `sha256` dans `Casks/yaya-dict.rb`, recopier `THIRD-PARTY.md` et le contrat,
-puis recontrôler le zip retéléchargé (`npm run verifier:release <version>`).

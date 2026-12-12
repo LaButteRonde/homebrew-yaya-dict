@@ -53,7 +53,9 @@ correction par un second modèle, toujours sur votre Mac (2 à 5 secondes de plu
 
 **La dictée en direct** (macOS 26 ou plus récent) : activez « Écrire pendant que je parle » dans
 Réglages › Modèles pour voir le texte s'écrire pendant que vous parlez. C'est la reconnaissance vocale de
-macOS qui écoute, sur votre Mac ; le texte se colle à la fin.
+macOS qui écoute, sur votre Mac ; le texte se colle à la fin. Les mots de votre glossaire se remettent en
+place aussitôt ; si l'un d'eux reste mal écrit, corrigez-le dans Réglages › Historique (« Corriger un
+mot ») : la dictée en direct s'en souviendra.
 
 ## Les autorisations demandées, et pourquoi
 

@@ -11,7 +11,7 @@ Les paquets marqués d'un astérisque ne fournissent pas de fichier de licence :
 standard déclarée, dont le texte figure plus bas, apporté par d'autres paquets.
 
 
-## Moteur de transcription
+## Moteurs de transcription et de correction
 
 - **llama.cpp (ggml)** via llama-cpp-sys-2 — MIT
 - **whisper.cpp** via whisper-rs-sys — MIT
@@ -32,6 +32,7 @@ standard déclarée, dont le texte figure plus bas, apporté par d'autres paquet
 - **auto-launch** 0.5.0 — MIT
 - **base64** 0.21.7 — MIT OR Apache-2.0
 - **base64** 0.22.1 — MIT OR Apache-2.0
+- **base64** 0.23.1 — MIT OR Apache-2.0
 - **bit-set** 0.8.0 — Apache-2.0 OR MIT
 - **bit-vec** 0.8.0 — Apache-2.0 OR MIT
 - **bitflags** 1.3.2 — MIT/Apache-2.0
@@ -221,7 +222,7 @@ standard déclarée, dont le texte figure plus bas, apporté par d'autres paquet
 - **phf_shared** 0.13.1 — MIT
 - **phf_shared** 0.8.0 — MIT *
 - **pin-project-lite** 0.2.17 — Apache-2.0 OR MIT
-- **plist** 1.8.0 — MIT
+- **plist** 1.10.5 — MIT
 - **png** 0.17.16 — MIT OR Apache-2.0
 - **png** 0.18.1 — MIT OR Apache-2.0
 - **potential_utf** 0.1.5 — Unicode-3.0
@@ -232,7 +233,7 @@ standard déclarée, dont le texte figure plus bas, apporté par d'autres paquet
 - **proc-macro2** 1.0.106 — MIT OR Apache-2.0
 - **pxfm** 0.1.28 — BSD-3-Clause OR Apache-2.0
 - **quick-error** 2.0.1 — MIT/Apache-2.0
-- **quick-xml** 0.38.4 — MIT
+- **quick-xml** 0.42.0 — MIT
 - **quinn** 0.11.11 — MIT OR Apache-2.0
 - **quinn-proto** 0.11.15 — MIT OR Apache-2.0
 - **quinn-udp** 0.5.14 — MIT OR Apache-2.0
@@ -1116,7 +1117,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### atomic-waker 1.1.2, base64 0.21.7, base64 0.22.1, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.11.1, block-buffer 0.10.4, bytemuck 1.25.0, camino 1.2.2, cfg-if 1.0.4, core-foundation 0.10.1, core-foundation-sys 0.8.7, core-graphics 0.25.0, core-graphics-types 0.2.0, coreaudio-rs 0.11.3, cpal 0.15.3, cpufeatures 0.2.17, crossbeam-channel 0.5.15, crossbeam-utils 0.8.21, crypto-common 0.1.7, digest 0.10.7, displaydoc 0.2.5, embed_plist 1.2.2, encoding_rs 0.8.35, equivalent 1.0.2, fastrand 2.4.1, flate2 1.1.9, fnv 1.0.7, form_urlencoded 1.2.2, futf 0.1.5, glob 0.3.3, global-hotkey 0.7.0, hashbrown 0.12.3, hashbrown 0.17.0, heck 0.5.0, html5ever 0.29.1, html5ever 0.38.0, httparse 1.10.1, hyper-rustls 0.27.9, idna 1.1.0, idna_adapter 1.2.1, indexmap 1.9.3, indexmap 2.14.0, iri-string 0.7.12, keyboard-types 0.7.0, lock_api 0.4.14, log 0.4.29, lru-slab 0.1.2, markup5ever 0.14.1, markup5ever 0.38.0, mime 0.3.17, muda 0.19.3, nodrop 0.1.14, num-traits 0.2.19, once_cell 1.21.4, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, png 0.17.16, png 0.18.1, proc-macro-hack 0.5.20+deprecated, quinn 0.11.11, quinn-proto 0.11.15, quinn-udp 0.5.14, regex 1.12.3, regex-automata 0.4.14, regex-syntax 0.8.10, rustls 0.23.41, scopeguard 1.2.0, serde_with 3.18.0, serde_with_macros 3.18.0, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, servo_arc 0.2.0, servo_arc 0.4.3, sha2 0.10.9, smallvec 1.15.1, socket2 0.6.3, stable_deref_trait 1.2.1, string_cache 0.8.9, string_cache 0.9.0, syn 1.0.109, tendril 0.4.3, tendril 0.5.0, tinyvec 1.11.0, tray-icon 0.24.1, unicode-segmentation 1.13.2, url 2.5.8, utf8_iter 1.0.4, uuid 1.23.0, web_atoms 0.2.3, weezl 0.1.12, window-vibrancy 0.6.0, wry 0.55.1, zeroize 1.9.0, zune-core 0.5.1, zune-jpeg 0.5.15
+### atomic-waker 1.1.2, base64 0.21.7, base64 0.22.1, base64 0.23.1, bit-set 0.8.0, bit-vec 0.8.0, bitflags 1.3.2, bitflags 2.11.1, block-buffer 0.10.4, bytemuck 1.25.0, camino 1.2.2, cfg-if 1.0.4, core-foundation 0.10.1, core-foundation-sys 0.8.7, core-graphics 0.25.0, core-graphics-types 0.2.0, coreaudio-rs 0.11.3, cpal 0.15.3, cpufeatures 0.2.17, crossbeam-channel 0.5.15, crossbeam-utils 0.8.21, crypto-common 0.1.7, digest 0.10.7, displaydoc 0.2.5, embed_plist 1.2.2, encoding_rs 0.8.35, equivalent 1.0.2, fastrand 2.4.1, flate2 1.1.9, fnv 1.0.7, form_urlencoded 1.2.2, futf 0.1.5, glob 0.3.3, global-hotkey 0.7.0, hashbrown 0.12.3, hashbrown 0.17.0, heck 0.5.0, html5ever 0.29.1, html5ever 0.38.0, httparse 1.10.1, hyper-rustls 0.27.9, idna 1.1.0, idna_adapter 1.2.1, indexmap 1.9.3, indexmap 2.14.0, iri-string 0.7.12, keyboard-types 0.7.0, lock_api 0.4.14, log 0.4.29, lru-slab 0.1.2, markup5ever 0.14.1, markup5ever 0.38.0, mime 0.3.17, muda 0.19.3, nodrop 0.1.14, num-traits 0.2.19, once_cell 1.21.4, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, png 0.17.16, png 0.18.1, proc-macro-hack 0.5.20+deprecated, quinn 0.11.11, quinn-proto 0.11.15, quinn-udp 0.5.14, regex 1.12.3, regex-automata 0.4.14, regex-syntax 0.8.10, rustls 0.23.41, scopeguard 1.2.0, serde_with 3.18.0, serde_with_macros 3.18.0, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, servo_arc 0.2.0, servo_arc 0.4.3, sha2 0.10.9, smallvec 1.15.1, socket2 0.6.3, stable_deref_trait 1.2.1, string_cache 0.8.9, string_cache 0.9.0, syn 1.0.109, tendril 0.4.3, tendril 0.5.0, tinyvec 1.11.0, tray-icon 0.24.1, unicode-segmentation 1.13.2, url 2.5.8, utf8_iter 1.0.4, uuid 1.23.0, web_atoms 0.2.3, weezl 0.1.12, window-vibrancy 0.6.0, wry 0.55.1, zeroize 1.9.0, zune-core 0.5.1, zune-jpeg 0.5.15
 
 ```text
 Apache License
@@ -1404,6 +1405,32 @@ SOFTWARE.
 The MIT License (MIT)
 
 Copyright (c) 2015 Alice Maz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+### base64 0.23.1
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2025 Alice Maz, Marshall Pierce
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -8631,7 +8658,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### plist 1.8.0
+### plist 1.10.5
 
 ```text
 Copyright (c) 2015 Edward Barnard
@@ -9231,7 +9258,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### quick-xml 0.38.4
+### quick-xml 0.42.0
 
 ```text
 The MIT License (MIT)

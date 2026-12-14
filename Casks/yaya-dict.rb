@@ -1,6 +1,6 @@
 cask "yaya-dict" do
-  version "0.32.0"
-  sha256 "bd44da239af5196247abf374818fc04ab8903d301dcbca46d07831bbe4ff5728"
+  version "0.33.0"
+  sha256 "5a29de6cb60004619278556545e46141232c1ffa0bc6065e57306d8c8298a80e"
 
   url "https://github.com/LaButteRonde/homebrew-yaya-dict/releases/download/v#{version}/Yaya-dict-darwin-arm64-#{version}.zip"
   name "Yaya-dict"

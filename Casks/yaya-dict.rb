@@ -1,6 +1,6 @@
 cask "yaya-dict" do
-  version "0.33.3"
-  sha256 "e537f21e8a1fc70144e55e8f7947cdaf786508a9ae75cb2212bae904624cf8cc"
+  version "0.34.0"
+  sha256 "a2b9e907b6f2af0f7118aa05b53beb13587a8056d033a22246f36924d28ebf53"
 
   url "https://github.com/LaButteRonde/homebrew-yaya-dict/releases/download/v#{version}/Yaya-dict-darwin-arm64-#{version}.zip"
   name "Yaya-dict"
@@ -12,20 +12,22 @@ cask "yaya-dict" do
 
   app "Yaya-dict.app"
 
-  # Mise à jour sans friction : l'instance en cours est quittée proprement
-  # avant le remplacement (TERM en filet), puis relancée par le postflight.
+  # Mise à jour : Homebrew quitte proprement l'instance en cours (TERM en filet), puis la rouvre lui-même.
   # L'ancien identifiant (Murmure, avant 0.22.0) est quitté aussi : au premier
   # lancement, Yaya-dict déplace ses dossiers et Murmure ne doit plus tourner.
   uninstall quit:   ["fr.yayadev.yaya-dict", "com.murmur.app"],
             signal: [["TERM", "fr.yayadev.yaya-dict"], ["TERM", "com.murmur.app"]]
 
-  postflight do
-    system_command "/usr/bin/xattr",
-      args: ["-dr", "com.apple.quarantine", "#{appdir}/Yaya-dict.app"],
-      sudo: false
-    system_command "/usr/bin/open",
-      args: ["-a", "#{appdir}/Yaya-dict.app"],
-      sudo: false
+  # Homebrew garde le dossier de l'ancienne version, et macOS y a retenu l'ancien signataire : il refuserait
+  # d'ouvrir l'app, signée autrement depuis la 0.34.0. On la recopie dans un dossier neuf, sans toucher à sa
+  # quarantaine : macOS la contrôle toujours.
+  postflight_steps do
+    run "/bin/sh", args: [
+      "-c",
+      'cp -pR "$1" "$2/neuf" && mv "$1" "$2/ancien" && { mv "$2/neuf" "$1" || mv "$2/ancien" "$1"; }; ' \
+      'for d in neuf ancien; do [ ! -e "$2/$d" ] || rm -r "$2/$d"; done',
+      "dossier-neuf", "{{appdir}}/Yaya-dict.app", "{{staged_path}}"
+    ], must_succeed: false
   end
 
   zap trash: [
@@ -38,4 +40,12 @@ cask "yaya-dict" do
     "~/Library/WebKit/com.murmur.app",
     "~/Library/Preferences/com.murmur.app.plist",
   ]
+
+  caveats <<~EOS
+    Mise à jour depuis une version d'avant la 0.34.0 : macOS redemande une fois les autorisations
+    « Micro » et « Accessibilité ».
+
+    Pour démarrer Yaya-dict après une première installation :
+      open "#{appdir}/Yaya-dict.app"
+  EOS
 end

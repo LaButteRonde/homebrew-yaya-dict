@@ -17,10 +17,8 @@ part. Gratuit.
 - La dictée en direct, facultative elle aussi, demande macOS 26 ou plus récent ; tout le reste marche dès
   macOS 11.
 
-**Avant d'installer, à savoir** : Yaya-dict n'est pas passée par le contrôle qu'Apple propose aux
-éditeurs. Sans rien faire, macOS refuserait de l'ouvrir ; l'installation par Homebrew lève ce blocage pour
-cette seule application. Elle est distribuée uniquement
-par ce dépôt ; son code source n'est pas public.
+Yaya-dict est signée « Yaya dev » et validée par Apple : macOS la contrôle à l'installation, puis l'ouvre
+sans alerte de sécurité. Elle est distribuée uniquement par ce dépôt ; son code source n'est pas public.
 
 ## Installer
 
@@ -83,6 +81,17 @@ Yaya-dict vous prévient quand une nouvelle version sort. Pour l'installer :
 
 ```sh
 brew update && brew upgrade --cask yaya-dict
+```
+
+**Depuis une version d'avant la 0.34.0, une seule fois** : l'app a changé de signature. macOS peut vous
+demander de confirmer l'ouverture, puis redemande les autorisations « Micro » et « Accessibilité ». Vos
+réglages, votre glossaire et votre historique sont gardés.
+
+**Homebrew répond « Refusing to load cask … from untrusted tap »** : il demande désormais votre accord pour
+chaque application qui ne vient pas de son propre catalogue. Donnez-le une fois, puis relancez la mise à jour :
+
+```sh
+brew trust --cask labutteronde/yaya-dict/yaya-dict
 ```
 
 ## Désinstaller
